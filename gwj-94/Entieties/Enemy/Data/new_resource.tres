@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cui1gwbujore7"]
+
+[ext_resource type="Texture2D" uid="uid://c4feskk322sf3" path="res://Entieties/Enemy/Assets/enemy.png" id="1_573ag"]
+[ext_resource type="Script" uid="uid://13nj4c8x0kh5" path="res://Entieties/Enemy/Data/EnemyData.gd" id="1_dssmq"]
+
+[resource]
+script = ExtResource("1_dssmq")
+icon = ExtResource("1_573ag")
+metadata/_custom_type_script = "uid://13nj4c8x0kh5"

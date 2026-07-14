@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bscucoq10kpu6"]
+
+[ext_resource type="Script" uid="uid://b7urqwyveti6h" path="res://Entieties/Enemy/base_enemy.gd" id="1_abbr4"]
+[ext_resource type="Material" uid="uid://d07ekelmow7dx" path="res://Shaders/flash_material.tres" id="2_0cxs3"]
+[ext_resource type="Texture2D" uid="uid://c4feskk322sf3" path="res://Entieties/Enemy/Assets/enemy.png" id="2_163pp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 23.74
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=1511679385]
+script = ExtResource("1_abbr4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262596635]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=2036333050]
+remote_path = NodePath("../Visuals")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1300891394]
+
+[node name="Enemy" type="Sprite2D" parent="Visuals" unique_id=1119702938]
+material = ExtResource("2_0cxs3")
+texture = ExtResource("2_163pp")

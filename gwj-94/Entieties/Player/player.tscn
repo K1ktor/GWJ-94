@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bp4ui0vosixxy"]
+
+[ext_resource type="Script" uid="uid://cm8dg845nwnfu" path="res://Entieties/Player/player.gd" id="1_4flbx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_i3pqv"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_4flbx"]
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1822705387 groups=["Player"]]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1549262616]
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=1502247597]
+scale = Vector2(0.5, 0.5)
+remote_path = NodePath("../Visuals")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1707007606 groups=["PP"]]
+scale = Vector2(0.5, 0.5)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Visuals" unique_id=790542205]
+mesh = SubResource("SphereMesh_i3pqv")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Visuals" unique_id=1659676676]
+position = Vector2(7, 1.1920929e-07)
+scale = Vector2(22, 8)
+mesh = SubResource("QuadMesh_4flbx")

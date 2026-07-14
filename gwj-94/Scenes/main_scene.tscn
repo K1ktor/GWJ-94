@@ -1,25 +1,30 @@
 [gd_scene format=3 uid="uid://066b47dckdci"]
 
 [ext_resource type="Script" uid="uid://bvem4apgwk832" path="res://GameSetup/pixel_perfect_layer.gd" id="1_52fb6"]
+[ext_resource type="PackedScene" uid="uid://bscucoq10kpu6" path="res://Entieties/Enemy/BaseEnemy.tscn" id="2_6ev3c"]
+[ext_resource type="PackedScene" uid="uid://bp4ui0vosixxy" path="res://Entieties/Player/player.tscn" id="2_6l7je"]
+[ext_resource type="PackedScene" uid="uid://p1mrhn1eneum" path="res://Other/Crosshair/crosshair.tscn" id="3_jv6wh"]
+[ext_resource type="Resource" uid="uid://cui1gwbujore7" path="res://Entieties/Enemy/Data/new_resource.tres" id="3_maf8m"]
+[ext_resource type="PackedScene" uid="uid://bqwxpcnom1ojy" path="res://Handlers/BulletHandler/bullet_handler.tscn" id="4_x6ack"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_6l7je"]
 viewport_path = NodePath("PixelPerfectLayer/SubViewport")
 
+[sub_resource type="QuadMesh" id="QuadMesh_6l7je"]
+
 [node name="MainScene" type="Node2D" unique_id=507764049]
 texture_filter = 1
-
-[node name="MainCamera" type="Camera2D" parent="." unique_id=1978015775]
 
 [node name="PixelPerfectLayer" type="CanvasLayer" parent="." unique_id=1754665034 node_paths=PackedStringArray("main_camera", "pp_camera")]
 layer = 5
 script = ExtResource("1_52fb6")
-main_camera = NodePath("../MainCamera")
+main_camera = NodePath("../Node2D/MainCamera")
 pp_camera = NodePath("SubViewport/Camera2D")
 
 [node name="SubViewport" type="SubViewport" parent="PixelPerfectLayer" unique_id=1014868828]
 transparent_bg = true
 canvas_item_default_texture_filter = 0
-size = Vector2i(160, 90)
+size = Vector2i(320, 180)
 
 [node name="Camera2D" type="Camera2D" parent="PixelPerfectLayer/SubViewport" unique_id=1989291231]
 texture_filter = 1
@@ -32,3 +37,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_6l7je")
+
+[node name="Node2D" parent="." unique_id=1822705387 instance=ExtResource("2_6l7je")]
+
+[node name="MainCamera" type="Camera2D" parent="Node2D" unique_id=1978015775]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1972344205 groups=["PP"]]
+position = Vector2(45, -21)
+rotation = 0.35378233
+scale = Vector2(-37.866364, -13.208992)
+mesh = SubResource("QuadMesh_6l7je")
+
+[node name="Node2D2" parent="." unique_id=1445702029 instance=ExtResource("3_jv6wh")]
+position = Vector2(-47, 16)
+
+[node name="BulletHandler" parent="." unique_id=2087772739 instance=ExtResource("4_x6ack")]
+
+[node name="BaseEnemy" parent="." unique_id=1511679385 instance=ExtResource("2_6ev3c")]
+position = Vector2(-74, 45)
+data = ExtResource("3_maf8m")
